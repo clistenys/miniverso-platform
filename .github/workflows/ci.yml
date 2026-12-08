@@ -53,3 +53,4 @@ jobs:
       - run: node scripts/deploy-base44.mjs
         env:
           BASE44_DEPLOY_TOKEN: ${{ secrets.BASE44_DEPLOY_TOKEN }}
+      - run: node scripts/check-published.mjs

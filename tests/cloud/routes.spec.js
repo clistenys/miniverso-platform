@@ -24,3 +24,21 @@ test('dashboard, atualização e rotas legadas',async({page})=>{
 test('admin exige login',async({page})=>{
   await page.goto('/admin');await expect(page.getByRole('button',{name:'Entrar com Base44'})).toBeVisible();
 });
+test('admin autenticado edita o projeto',async({page})=>{
+  await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({json:{id:'admin-demo',role:'admin'}}));
+  await page.route('**/api/apps/**/entities/Project/demo',async route=>{
+    expect(route.request().method()).toBe('PUT');
+    const data=route.request().postDataJSON();
+    expect(data.title).toBe('Reciclaverso revisado');
+    await route.fulfill({json:{...project,...data}});
+  });
+  await page.goto('/admin');
+  await page.getByRole('button',{name:'Editar Reciclaverso'}).click();
+  await page.getByLabel('Nome do projeto').fill('Reciclaverso revisado');
+  await page.getByLabel('Categoria').fill('Realidade virtual');
+  await page.getByLabel('Descrição da imagem').fill('Esteira virtual');
+  await page.getByLabel('Sobre o projeto').fill('Teste de edição');
+  await page.getByRole('button',{name:'Salvar alterações'}).click();
+  await expect(page.getByRole('status')).toHaveText('Projeto salvo no portfólio.');
+  await expect(page.getByRole('link',{name:'Reciclaverso revisado'})).toBeVisible();
+});

@@ -3,7 +3,7 @@ import {createClient} from '@base44/sdk';
 export const appId = '6b178264ef00889de7902ceb';
 const endpoint = import.meta.env.DEV ? 'https://base44.app' : window.location.origin;
 export const summaryUrl = endpoint + '/api/apps/' + appId + '/functions/syntheticTelemetry';
-export const client = createClient({appId,serverUrl:endpoint,appBaseUrl:import.meta.env.DEV ? import.meta.env.VITE_BASE44_APP_URL : window.location.origin});
+export const client = createClient({appId,serverUrl:endpoint,appBaseUrl:import.meta.env.DEV ? 'https://miniverso-e7902ceb.base44.app' : window.location.origin});
 
 function projectView(record) {
   const {id,slug,title,category,summary,heading,description,alt,image} = record;

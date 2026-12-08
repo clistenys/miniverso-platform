@@ -1,6 +1,16 @@
 # Plataforma Miniverso
 
-Site e portfólio de realidade virtual para empresas, com painel administrativo e demonstração de telemetria do Reciclaverso. Next.js com Pages Router e SQLite local via Node.js 24.
+Site e portfólio de realidade virtual para empresas, com painel administrativo e demonstração de telemetria do Reciclaverso. O GitHub é a fonte do código. A produção roda no Base44. O ambiente Next.js com SQLite permite trabalhar offline com os mesmos componentes React.
+
+## Produção e desenvolvimento
+
+O [site publicado](https://miniverso-e7902ceb.base44.app/) usa Vite, entidades do Base44 e uma função de telemetria. Em [/admin](https://miniverso-e7902ceb.base44.app/admin), use **Entrar com Base44** e uma conta com papel de administrador no aplicativo. Os visitantes podem consultar o catálogo. As permissões de escrita são verificadas pelo Base44. As pontuações ficam na [página do Reciclaverso](https://miniverso-e7902ceb.base44.app/projeto-reciclaverso).
+
+Continue editando o repositório local. Com Node 24, execute `npm ci`. Para trabalhar offline, siga a seção abaixo. Para testar a interface com o backend hospedado, use `npm run dev:base44`. A compilação destinada à produção é `npm run build:base44`. A versão hospedada consome o catálogo do Base44, inclusive as capas cadastradas pelo admin.
+
+Pushes e pull requests para a main executam os testes sintéticos, as compilações e a navegação automatizada no navegador. Após um push aprovado pelos testes, o job de publicação aplica os esquemas, as funções e os arquivos da compilação testada. O segredo BASE44_DEPLOY_TOKEN está no GitHub Actions. O deploy conserva os registros existentes nas entidades declaradas. Remover uma entidade do esquema requer planejar uma migração dos dados.
+
+Na nuvem, a [API da demonstração](https://miniverso-e7902ceb.base44.app/api/apps/6b178264ef00889de7902ceb/functions/syntheticTelemetry) aceita GET público para o resumo e POST com o cabeçalho X-Telemetry-Token para partidas geradas por `syntheticRun`. A chave exclusiva desse ambiente fica nos segredos do app. O SQLite local, as senhas antigas e os arquivos acadêmicos ficam fora do deploy.
 
 ## Executar localmente
 
