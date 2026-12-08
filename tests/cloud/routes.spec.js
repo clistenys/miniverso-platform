@@ -1,7 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {analisar,projetar} from '../../server/reciclaverso/analytics.mjs';
+import {conferir} from '../../server/reciclaverso/validar.mjs';
+import {sha} from '../../server/reciclaverso/wire.mjs';
 import {test,expect} from '@playwright/test';
 const project={id:'demo',slug:'reciclaverso',title:'Reciclaverso',image:'/assets/miniverso/reciclaverso.webp',summary:'Projeto de teste'};
 test.beforeEach(async({page})=>{
   await page.route('**/api/apps/**/entities/Project**',route=>route.fulfill({json:[project]}));
+  await page.route('**/functions/reciclaversoAnalytics?view=analytics',r=>r.fulfill({status:503,json:{erro:'Teste offline'}}));
   await page.route('**/api/apps/**/functions/syntheticTelemetry',route=>route.fulfill({json:{partidas:5,maior_pontuacao:300,origem:'SINTETICA'}}));
   await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({status:401,json:{message:'Entre na conta'}}));
 });
@@ -24,10 +29,11 @@ test('case público não consulta telemetria',async({page})=>{
 test('admin consulta sessões e abre o Swagger',async({page})=>{
   await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({json:{id:'demo',role:'admin'}}));
   await page.route('**/functions/syntheticTelemetry',route=>route.fulfill({json:{partidas:1,maior_pontuacao:300,sessoes:[{partida_id:'sessao-demo',pontos:300}]}}));
-  await page.route('**/functions/syntheticTelemetry?view=openapi',route=>route.fulfill({json:{openapi:'3.1.0',info:{title:'Contrato sintético',version:'1'},paths:{}}}));
+  await page.route('**/functions/reciclaversoAnalytics?view=openapi',route=>route.fulfill({json:{openapi:'3.1.0',info:{title:'Contrato sintético',version:'1'},paths:{}}}));
   await page.goto('/admin');
   await page.getByRole('button',{name:'Telemetria',exact:true}).click();
-  await expect(page.getByText('sessao-demo')).toBeVisible();
+  await page.getByRole('button',{name:'Demonstração',exact:true}).click();
+  await expect(page.getByText('sessao-demo',{exact:false})).toBeVisible();
   await page.getByRole('button',{name:'Swagger da API'}).click();
   await expect(page.frameLocator('iframe').getByText('Contrato sintético',{exact:false}).first()).toBeVisible();
 });
@@ -55,4 +61,19 @@ test('admin autenticado edita o projeto',async({page})=>{
   await page.getByRole('button',{name:'Salvar alterações'}).click();
   await expect(page.getByRole('status')).toHaveText('Projeto salvo no portfólio.');
   await expect(page.getByRole('link',{name:'Reciclaverso revisado'})).toBeVisible();
+});
+
+test('Vite apresenta dados observados no contrato de consulta administrativa',async({page})=>{
+  const raw=readFileSync('docs/reciclaverso-mvp/partida-ci.json');
+  const data=analisar([projetar({sha256:sha(raw),...conferir(raw)})]);
+  await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({json:{id:'fixture',role:'admin'}}));
+  await page.route('**/functions/reciclaversoAnalytics?view=analytics',route=>route.fulfill({json:data}));
+  await page.goto('/admin');await page.getByRole('button',{name:'Telemetria',exact:true}).click();
+  await expect(page.getByText('1 partida(s) na coorte')).toBeVisible();
+  await page.getByRole('button',{name:'Classificação',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Matriz de confusão'})).toBeVisible();
+  await page.getByRole('button',{name:'Mostrar % por linha'}).click();
+  await expect(page.locator('.an-diag').filter({hasText:'%'}).first()).toBeVisible();
+  await page.getByRole('button',{name:'Exportação',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Importar registros locais'})).toBeVisible();
 });

@@ -31,6 +31,7 @@ export async function adminSession() {
     },
     logout:()=>client.auth.logout(window.location.origin+'/admin'),
     telemetryUrl:summaryUrl,
+    analyticsUrl:endpoint+'/api/apps/'+appId+'/functions/reciclaversoAnalytics',
     telemetryHeaders:()=>({Authorization:"Bearer "+(getAccessToken() || "")}),
     saveProject
   }};

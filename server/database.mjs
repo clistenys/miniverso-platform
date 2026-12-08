@@ -12,6 +12,7 @@ export function database() {
   try {
     db.exec(`PRAGMA busy_timeout=5000;
       PRAGMA journal_mode=WAL;
+      PRAGMA synchronous=FULL;
       BEGIN IMMEDIATE;
       CREATE TABLE IF NOT EXISTS projects (
         id INTEGER PRIMARY KEY, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL,
@@ -21,6 +22,10 @@ export function database() {
       );
       CREATE TABLE IF NOT EXISTS admin (
         id INTEGER PRIMARY KEY CHECK(id=1), username TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL
+      );
+      CREATE TABLE IF NOT EXISTS reciclaverso_sessoes (
+        uuid TEXT NOT NULL, digest TEXT NOT NULL, original BLOB NOT NULL, origem TEXT NOT NULL,
+        integridade TEXT NOT NULL, pontos INTEGER NOT NULL, PRIMARY KEY(uuid,digest)
       );
       CREATE TABLE IF NOT EXISTS sessions (digest TEXT PRIMARY KEY, expires INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS attempts (address TEXT PRIMARY KEY, count INTEGER NOT NULL, until INTEGER NOT NULL);

@@ -14,3 +14,11 @@ test-results/
 playwright-report/
 
 public/vendor/swagger-ui/
+
+# Material privado de auditoria e homologação
+/entrega/
+/homologacao/
+/docs/reciclaverso-analytics/evidencias/
+/docs/reciclaverso-mvp/*-quest.json
+/docs/reciclaverso-mvp/resultados.txt
+/scripts/capture-analytics.mjs

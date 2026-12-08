@@ -1,5 +1,5 @@
-import {useState} from 'react';
-import ScoreDashboard from '../components/ScoreDashboard';
+import {lazy,Suspense,useState} from 'react';
+const ScoreDashboard=lazy(()=>import('../components/ScoreDashboard'));
 import {BrandLogo} from '../components/Brand';
 
 async function request(url,method,body={}) {
@@ -104,7 +104,7 @@ export default function Admin({authenticated,initialProjects,cloud}) {
       <button aria-pressed={section==='portfolio'} onClick={()=>setSection('portfolio')}>Projetos</button>
       <button aria-pressed={section==='telemetria'} onClick={()=>setSection('telemetria')}>Telemetria</button>
       <button onClick={signOut}>Sair</button></>}</nav></header>
-    {authenticated && section==="telemetria"?<ScoreDashboard cloud={cloud}/>:authenticated?<main className="admin-main"><div className="admin-title"><h1>Projetos do portfólio</h1>
+    {authenticated && section==="telemetria"?<Suspense fallback={<p role="status">Carregando telemetria…</p>}><ScoreDashboard cloud={cloud}/></Suspense>:authenticated?<main className="admin-main"><div className="admin-title"><h1>Projetos do portfólio</h1>
       {!editor&&<button className="primary" onClick={()=>{setNotice('');setEditor({})}}>Novo projeto</button>}</div>
       {notice&&<p role="status">{notice}</p>}
       {editor?<Editor key={editor.id||'new'} project={editor.id?editor:null} saveProject={cloud?.saveProject} onSaved={saved} onCancel={()=>setEditor(null)}/>:
@@ -114,4 +114,4 @@ export default function Admin({authenticated,initialProjects,cloud}) {
     </main>:cloud?<CloudLogin cloud={cloud}/>:<Login/>}
   </div>;
 }
-Admin.presentation={title:'Administração · Miniverso',description:'Administração do portfólio Miniverso.',styles:['/assets/miniverso/marca.css','/styles/admin.css'],scripts:[]};
+Admin.presentation={title:'Administração · Miniverso',description:'Administração do portfólio Miniverso.',styles:['/assets/miniverso/marca.css','/styles/admin.css','/styles/analytics.css'],scripts:[]};

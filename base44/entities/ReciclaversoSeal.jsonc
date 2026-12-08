@@ -1,0 +1,6 @@
+{
+  "name":"ReciclaversoSeal","type":"object",
+  "properties":{"uuid":{"type":"string"},"digest":{"type":"string"},"original_uri":{"type":"string"},"conflito_origem":{"type":"boolean"}},
+  "required":["uuid","digest","original_uri"],
+  "rls":{"read":false,"create":false,"update":false,"delete":false}
+}

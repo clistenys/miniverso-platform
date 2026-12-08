@@ -1,0 +1,2095 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Reciclaverso · sessões Unity",
+    "version": "1.0.0-mvp"
+  },
+  "paths": {
+    "/api/v1/reciclaverso/sessoes": {
+      "post": {
+        "summary": "Registrar selo original",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Selo"
+              },
+              "example": {
+                "formato_local": "miniverso-local/1",
+                "partida_id": "00000000-0000-4000-8000-000000000002",
+                "proveniencia": "teste_tecnico_dispositivo",
+                "semente": "7",
+                "plano": [
+                  "lata-de-comida",
+                  "maca"
+                ],
+                "parametros": {
+                  "finalidade": "estimulo_tecnico_local"
+                },
+                "config_sha256": "8337b303ae7fabb1a4be3443d82dd9339a3e0036f89587a6a2e0de5db16a8376",
+                "criado_utc": "2000-01-01T00:00:00.0000000Z",
+                "relogio": "monotonico-efetivo-ms",
+                "eventos": [
+                  {
+                    "tipo": "INICIO_PARTIDA",
+                    "t_ms": 0,
+                    "id": 1,
+                    "ordem": 1
+                  },
+                  {
+                    "tipo": "GERACAO",
+                    "t_ms": 100,
+                    "id": 2,
+                    "ordem": 2,
+                    "instancia": 0,
+                    "objeto": "residuo",
+                    "posicao": 0
+                  },
+                  {
+                    "tipo": "APRESENTACAO",
+                    "t_ms": 101,
+                    "id": 3,
+                    "ordem": 3,
+                    "instancia": 0
+                  }
+                ],
+                "diagnosticos": [],
+                "integridade": "PrefixoRecuperado",
+                "cobertura": "parcial",
+                "estado_outbox": "AguardandoPerfil",
+                "ultimo_t_ms": 101,
+                "cadeia_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+                "recuperado_utc": "2000-01-01T00:00:00.0000000Z",
+                "temporarios_abandonados": 0
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Reenvio confirmado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "partida_id",
+                    "sha256",
+                    "estado",
+                    "conflito"
+                  ],
+                  "properties": {
+                    "partida_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "estado": {
+                      "enum": [
+                        "Persistida",
+                        "Confirmada",
+                        "Conflito"
+                      ]
+                    },
+                    "conflito": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "partida_id": "00000000-0000-4000-8000-000000000002",
+                  "sha256": "6db142fb235d318b98b526388d31cecdf2084cbf702196f2076a96c640448306",
+                  "estado": "Confirmada",
+                  "conflito": false
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Gravação durável",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "partida_id",
+                    "sha256",
+                    "estado",
+                    "conflito"
+                  ],
+                  "properties": {
+                    "partida_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "estado": {
+                      "enum": [
+                        "Persistida",
+                        "Confirmada",
+                        "Conflito"
+                      ]
+                    },
+                    "conflito": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "partida_id": "00000000-0000-4000-8000-000000000002",
+                  "sha256": "6db142fb235d318b98b526388d31cecdf2084cbf702196f2076a96c640448306",
+                  "estado": "Persistida",
+                  "conflito": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "JSON ou UTF-8 inválido"
+          },
+          "403": {
+            "description": "HTTPS necessário fora de loopback"
+          },
+          "409": {
+            "description": "Conflito preservado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "partida_id",
+                    "sha256",
+                    "estado",
+                    "conflito"
+                  ],
+                  "properties": {
+                    "partida_id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "estado": {
+                      "enum": [
+                        "Persistida",
+                        "Confirmada",
+                        "Conflito"
+                      ]
+                    },
+                    "conflito": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "partida_id": "00000000-0000-4000-8000-000000000002",
+                  "sha256": "6db142fb235d318b98b526388d31cecdf2084cbf702196f2076a96c640448306",
+                  "estado": "Conflito",
+                  "conflito": true
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Acima de 256 KiB"
+          },
+          "415": {
+            "description": "Mídia incompatível"
+          },
+          "422": {
+            "description": "Estrutura, integridade ou semântica inválida"
+          },
+          "503": {
+            "description": "Falha temporária"
+          }
+        }
+      },
+      "get": {
+        "summary": "Consultar sessões, analytics, detalhes, exportação ou Swagger",
+        "security": [
+          {
+            "admin": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "view",
+            "in": "query",
+            "schema": {
+              "enum": [
+                "exportar",
+                "openapi",
+                "analytics",
+                "detalhe",
+                "original"
+              ]
+            }
+          },
+          {
+            "name": "digest",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "de",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ate",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "origem",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "plataforma",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "build",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "config",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "estado",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "qualidade",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "modelo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta JSON ou exportação NDJSON"
+          },
+          "401": {
+            "description": "Sessão expirada ou ausente"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "admin": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "miniverso_admin"
+      }
+    },
+    "schemas": {
+      "Selo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "partida_id": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+          },
+          "semente": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,19})$"
+          },
+          "plano": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "jornal",
+                "caderno",
+                "caixa",
+                "sacola",
+                "copo",
+                "garrafa-pet",
+                "latinha",
+                "chave",
+                "lata-de-comida",
+                "garrafa",
+                "pote",
+                "maca",
+                "banana",
+                "peixe"
+              ]
+            },
+            "maxItems": 4096,
+            "minItems": 0
+          },
+          "eventos": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "INICIO_PARTIDA"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "GERACAO"
+                    },
+                    "objeto": {
+                      "enum": [
+                        "residuo",
+                        "eco_box"
+                      ]
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "posicao": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "objeto",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "APRESENTACAO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "APRESENTACAO_ECO_BOX"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "ACESSIBILIDADE"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "AGARRAMENTO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "episodio": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "episodio"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "SOLTURA"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "episodio": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "velocidade_m_s": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "episodio",
+                    "velocidade_m_s"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "ARREMESSO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "episodio": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "velocidade_m_s": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "episodio",
+                    "velocidade_m_s"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "CONTATO_CHAO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "RECUPERACAO_CHAO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "RESOLUCAO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "passo": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "lixeiras": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "papel",
+                          "plastico",
+                          "metal",
+                          "vidro",
+                          "organico"
+                        ]
+                      },
+                      "maxItems": 5,
+                      "minItems": 0
+                    },
+                    "descarte": {
+                      "type": "boolean"
+                    },
+                    "remocao_chao": {
+                      "type": "boolean"
+                    },
+                    "destinos_fisicos": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 32,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "categoria"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 2147483647
+                          },
+                          "categoria": {
+                            "enum": [
+                              "papel",
+                              "plastico",
+                              "metal",
+                              "vidro",
+                              "organico"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "passo",
+                    "lixeiras",
+                    "descarte",
+                    "remocao_chao"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "DESFECHO"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "estado": {
+                      "enum": [
+                        "A",
+                        "E",
+                        "F",
+                        "P",
+                        "R"
+                      ]
+                    },
+                    "resolucao_id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ativo_no_fecho": {
+                      "type": "boolean",
+                      "description": "Observação positiva da atividade física da instância no fechamento. Aplicável apenas a R."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "estado"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "ATIVACAO_EFEITO"
+                    },
+                    "efeito": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "caixa": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "efeito",
+                    "caixa"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "RENOVACAO_EFEITO"
+                    },
+                    "efeito": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "caixa": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "efeito",
+                    "caixa"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "ENCERRAMENTO_EFEITO"
+                    },
+                    "efeito": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "efeito"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "PAUSA"
+                    },
+                    "motivo": {
+                      "enum": [
+                        "manual",
+                        "headset",
+                        "menu",
+                        "foco",
+                        "suspensao"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "motivo"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "RETOMADA"
+                    },
+                    "confirmada": {
+                      "const": true
+                    },
+                    "condicoes_restabelecidas": {
+                      "const": true
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "confirmada",
+                    "condicoes_restabelecidas"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "INICIO_JANELA_FINAL"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "INTERRUPCAO"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "ENCERRAMENTO_NORMAL"
+                    },
+                    "atividade_desconhecida": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 4096,
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      }
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "ordem": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "t_ms": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "tipo": {
+                      "const": "CANCELAMENTO_POSSE"
+                    },
+                    "instancia": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "episodio": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "motivo": {
+                      "type": "string",
+                      "pattern": "^[a-z_]{1,64}$"
+                    },
+                    "cobertura_causa": {
+                      "enum": [
+                        "confirmada",
+                        "desconhecida"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "ordem",
+                    "t_ms",
+                    "tipo",
+                    "instancia",
+                    "episodio",
+                    "motivo",
+                    "cobertura_causa"
+                  ]
+                }
+              ]
+            },
+            "maxItems": 16384,
+            "minItems": 1
+          },
+          "formato_local": {
+            "const": "miniverso-local/1"
+          },
+          "experiencia": {
+            "const": "reciclaverso"
+          },
+          "build": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "proveniencia": {
+            "enum": [
+              "estimulo_fisico_automatizado",
+              "fixture_logica_sintetica",
+              "teste_tecnico_dispositivo",
+              "gameplay_local"
+            ]
+          },
+          "parametros": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "apresentacao": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "catalogo": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "Banana": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Caderno": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Caixa": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Chave": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Copo": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Garrafa": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "GarrafaPET": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Jornal": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "LataDeComida": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Latinha": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Maçã": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Peixe": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Pote": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "Sacola": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "Banana",
+                      "Caderno",
+                      "Caixa",
+                      "Chave",
+                      "Copo",
+                      "Garrafa",
+                      "GarrafaPET",
+                      "Jornal",
+                      "LataDeComida",
+                      "Latinha",
+                      "Maçã",
+                      "Peixe",
+                      "Pote",
+                      "Sacola"
+                    ]
+                  },
+                  "chao": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4096,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "centro_local": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "centro_mundo": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "escala": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "rotacao": {
+                          "type": "array",
+                          "minItems": 4,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "tamanho_local": {
+                          "type": "array",
+                          "minItems": 3,
+                          "maxItems": 3,
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "trigger": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "centro_local",
+                        "centro_mundo",
+                        "escala",
+                        "rotacao",
+                        "tamanho_local",
+                        "trigger"
+                      ]
+                    }
+                  },
+                  "comercial": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "A": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "E": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "F": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "P": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "R": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "combo_quebra": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      },
+                      "multiplicador": {
+                        "type": "integer",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "piso_hud": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 160
+                      }
+                    },
+                    "required": [
+                      "A",
+                      "E",
+                      "F",
+                      "P",
+                      "R",
+                      "combo_quebra",
+                      "multiplicador",
+                      "piso_hud"
+                    ]
+                  },
+                  "curva": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "desaparecimento_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "desempate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "duracao_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "efeito_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "esteiras": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4096,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "objeto": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "velocidade_m_s": {
+                          "type": "number"
+                        }
+                      },
+                      "required": [
+                        "objeto",
+                        "velocidade_m_s"
+                      ]
+                    }
+                  },
+                  "intervalo_caixa_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "intervalo_residuo_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "janela_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "limiar_m_s": {
+                    "type": "number"
+                  },
+                  "lixeiras": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4096,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "categoria": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "id": {
+                          "type": "integer",
+                          "minimum": -2147483648,
+                          "maximum": 2147483647
+                        },
+                        "objeto": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        }
+                      },
+                      "required": [
+                        "categoria",
+                        "id",
+                        "objeto"
+                      ]
+                    }
+                  },
+                  "modelos": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 4096,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "categoria": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "limite_lancamento_m_s": {
+                          "type": "number"
+                        },
+                        "modelo": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        },
+                        "multiplicador_lancamento": {
+                          "type": "number"
+                        },
+                        "prefab": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 160
+                        }
+                      },
+                      "required": [
+                        "categoria",
+                        "limite_lancamento_m_s",
+                        "modelo",
+                        "multiplicador_lancamento",
+                        "prefab"
+                      ]
+                    }
+                  },
+                  "passo_fisico_s": {
+                    "type": "number"
+                  },
+                  "perfil": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "primeira_caixa_ms": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "quantidade_planejada": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "recuperacao": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "versao_pontos": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "zona_apresentacao": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "centro_local": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "centro_mundo": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "escala": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "rotacao": {
+                        "type": "array",
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "tamanho_local": {
+                        "type": "array",
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "items": {
+                          "type": "number"
+                        }
+                      },
+                      "trigger": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "centro_local",
+                      "centro_mundo",
+                      "escala",
+                      "rotacao",
+                      "tamanho_local",
+                      "trigger"
+                    ]
+                  }
+                },
+                "required": [
+                  "apresentacao",
+                  "catalogo",
+                  "chao",
+                  "comercial",
+                  "curva",
+                  "desaparecimento_ms",
+                  "desempate",
+                  "duracao_ms",
+                  "efeito_ms",
+                  "esteiras",
+                  "intervalo_caixa_ms",
+                  "intervalo_residuo_ms",
+                  "janela_ms",
+                  "limiar_m_s",
+                  "lixeiras",
+                  "modelos",
+                  "passo_fisico_s",
+                  "perfil",
+                  "primeira_caixa_ms",
+                  "quantidade_planejada",
+                  "recuperacao",
+                  "versao_pontos",
+                  "zona_apresentacao"
+                ]
+              },
+              {
+                "type": "object",
+                "required": [
+                  "finalidade"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "finalidade": {
+                    "const": "estimulo_tecnico_local"
+                  }
+                }
+              }
+            ]
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "cadeia_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "criado_utc": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{7}Z$"
+          },
+          "recuperado_utc": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d\\.\\d{7}Z$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "temporarios_abandonados": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "ultimo_t_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 150000
+          },
+          "relogio": {
+            "const": "monotonico-efetivo-ms"
+          },
+          "integridade": {
+            "enum": [
+              "Regular",
+              "InterrupcaoObservada",
+              "PrefixoRecuperado",
+              "GrupoParcial",
+              "FalhaArmazenamento",
+              "Lacuna",
+              "OrdemInvalida",
+              "TamanhoInvalido",
+              "CadeiaInvalidaOuLacuna",
+              "GrupoInvalido",
+              "RegistroInvalido"
+            ]
+          },
+          "estado_outbox": {
+            "enum": [
+              "AguardandoPerfil",
+              "Quarentena"
+            ]
+          },
+          "cobertura": {
+            "enum": [
+              "parcial",
+              "sem_lacuna_declarada",
+              "com_lacunas"
+            ]
+          },
+          "diagnosticos": {
+            "type": "array",
+            "maxItems": 4096,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "t_ms": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 150000
+                },
+                "motivo": {
+                  "type": "string",
+                  "maxLength": 128
+                },
+                "apos_ordem": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 16384
+                }
+              },
+              "required": [
+                "t_ms",
+                "motivo",
+                "apos_ordem"
+              ]
+            }
+          },
+          "derivados": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "comercial_local": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "soma_deltas": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "placar": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "combo": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "maior_combo": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "acertos": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "erros": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  },
+                  "perdidos": {
+                    "type": "integer",
+                    "minimum": -2147483648,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "soma_deltas",
+                  "placar",
+                  "combo",
+                  "maior_combo",
+                  "acertos",
+                  "erros",
+                  "perdidos"
+                ]
+              }
+            },
+            "required": [
+              "comercial_local"
+            ]
+          },
+          "prng": {
+            "const": "PCG32-XSH-RR-64/32"
+          },
+          "stream": {
+            "const": "54"
+          },
+          "incremento": {
+            "const": "109"
+          },
+          "inicializacao": {
+            "const": "estado=0; avancar; somar seed modulo 2^64; avancar"
+          },
+          "planejador": {
+            "const": "shuffle-bag/1"
+          },
+          "configuracao": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "regra_pontos": {
+            "const": "u002-deltas/1"
+          },
+          "plataforma": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "unity": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "hash_dependencias_cena_editor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{32}$"
+          },
+          "build_guid": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[a-f0-9]{32}$"
+          }
+        },
+        "required": [
+          "formato_local",
+          "partida_id",
+          "proveniencia",
+          "semente",
+          "plano",
+          "parametros",
+          "config_sha256",
+          "criado_utc",
+          "relogio",
+          "eventos",
+          "diagnosticos",
+          "integridade",
+          "cobertura",
+          "estado_outbox",
+          "ultimo_t_ms",
+          "cadeia_sha256",
+          "recuperado_utc",
+          "temporarios_abandonados"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "parametros": {
+                  "required": [
+                    "modelos"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "experiencia",
+                "build",
+                "configuracao",
+                "regra_pontos",
+                "plataforma",
+                "unity",
+                "build_guid",
+                "prng",
+                "stream",
+                "incremento",
+                "inicializacao",
+                "planejador",
+                "formato_local",
+                "partida_id",
+                "proveniencia",
+                "semente",
+                "plano",
+                "parametros",
+                "config_sha256",
+                "criado_utc",
+                "relogio",
+                "eventos",
+                "diagnosticos",
+                "integridade",
+                "cobertura",
+                "estado_outbox",
+                "ultimo_t_ms",
+                "cadeia_sha256",
+                "recuperado_utc",
+                "temporarios_abandonados"
+              ]
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "plataforma"
+              ],
+              "properties": {
+                "plataforma": {
+                  "const": "WindowsEditor"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "hash_dependencias_cena_editor"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "parametros": {
+                  "required": [
+                    "finalidade"
+                  ],
+                  "type": "object"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "proveniencia": {
+                  "const": "teste_tecnico_dispositivo"
+                },
+                "integridade": {
+                  "const": "PrefixoRecuperado"
+                },
+                "cobertura": {
+                  "const": "parcial"
+                }
+              }
+            }
+          }
+        ],
+        "$schema": "https://json-schema.org/draft/2020-12/schema"
+      }
+    }
+  }
+}

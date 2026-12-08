@@ -24,6 +24,7 @@ jobs:
       - run: npm run telemetry:test
       - run: npm run build
       - run: npm run build:base44
+      - run: node --test scripts/test-analytics.mjs scripts/test-reciclaverso-mvp.mjs
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
@@ -31,6 +32,13 @@ jobs:
         with:
           name: miniverso-site
           path: dist/
+          retention-days: 1
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: analytics-function
+          path: base44/functions/reciclaversoAnalytics/runtime.js
           retention-days: 1
 
   publicar:
@@ -50,6 +58,10 @@ jobs:
         with:
           name: miniverso-site
           path: dist/
+      - uses: actions/download-artifact@v4
+        with:
+          name: analytics-function
+          path: base44/functions/reciclaversoAnalytics
       - run: node scripts/deploy-base44.mjs
         env:
           BASE44_DEPLOY_TOKEN: ${{ secrets.BASE44_DEPLOY_TOKEN }}

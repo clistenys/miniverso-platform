@@ -1,5 +1,15 @@
 # Plataforma Miniverso
 
+## Reciclaverso Analytics
+
+Em **Admin → Telemetria**, a versão desta revisão oferece visão geral, desempenho, matriz de confusão, histórico e exportações CSV, XLSX e NDJSON. O Next.js analisa os selos locais. A versão preparada para Base44 recebe selos originais por importação administrativa autenticada e usa o mesmo interpretador. [Operação, evidências e publicação](docs/reciclaverso-analytics/README.md)
+
+
+## Recebimento de partidas Unity no MVP local
+
+O Next.js recebe o selo original em `POST /api/v1/reciclaverso/sessoes`, com `Content-Type: application/json`. A escrita dispensa autenticação. No painel local, abra **Telemetria → Partidas recebidas** para consultar ou exportar os registros com o login administrativo existente. A demonstração sintética usa a rota histórica. [Contrato, exemplos e Postman](docs/reciclaverso-mvp/README.md)
+
+
 Site e portfólio de realidade virtual para empresas, com painel administrativo e demonstração de telemetria do Reciclaverso. O GitHub é a fonte do código. A produção roda no Base44. O ambiente Next.js com SQLite permite trabalhar offline com os mesmos componentes React.
 
 ## Produção e desenvolvimento

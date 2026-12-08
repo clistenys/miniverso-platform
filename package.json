@@ -9,7 +9,7 @@
     "telemetry:seed": "node scripts/seed-telemetry.mjs",
     "telemetry:test": "node --test scripts/test-telemetry.mjs",
     "admin:init": "node scripts/create-admin.mjs",
-    "build:base44": "vite build",
+    "build:base44": "node scripts/build-analytics-function.mjs && vite build",
     "dev:base44": "vite --host 127.0.0.1",
     "predev": "node scripts/prepare-swagger.mjs",
     "prebuild": "node scripts/prepare-swagger.mjs",
@@ -18,15 +18,20 @@
   },
   "dependencies": {
     "@base44/sdk": "^0.8.64",
+    "@noble/hashes": "^2.5.0",
+    "ajv": "8.20.0",
+    "exceljs": "^4.4.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
     "swagger-ui-dist": "^5.36.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
     "@vitejs/plugin-react": "^6.3.1",
     "base44": "^0.3.11",
+    "esbuild": "^0.28.2",
     "vite": "^8.4.1"
   },
   "overrides": {
