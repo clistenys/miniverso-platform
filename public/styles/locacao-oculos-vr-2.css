@@ -1,0 +1,9 @@
+/* título com acentos em maiúsculas: mais espaço entre linhas para o til/acento e o cedilha não encostarem */
+.hero-h1 {
+  line-height: 1.06;
+}
+@media (min-width: 961px) {
+  .hero-h1 {
+    font-size: clamp(52px, min(7.2vw, 10vh), 116px);
+  }
+}

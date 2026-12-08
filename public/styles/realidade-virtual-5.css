@@ -1,0 +1,37 @@
+.wa-float {
+  display: none;
+}
+@media (max-width: 960px) {
+  .wa-float {
+    position: fixed;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    z-index: 97;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #0c0407;
+    display: grid;
+    place-items: center;
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(0, 183, 227, 0.35);
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .wa-float.on {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+  .wa-float svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+}

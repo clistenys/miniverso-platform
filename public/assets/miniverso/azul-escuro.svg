@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="retrato" color-interpolation-filters="sRGB">
+    <feColorMatrix type="saturate" values="0"/>
+    <!-- Sombras marinho, meios-tons #1E4488 e reflexos azul-acinzentados. -->
+    <feComponentTransfer>
+      <feFuncR type="table" tableValues="0.025 0.055 0.118 0.24 0.58"/>
+      <feFuncG type="table" tableValues="0.025 0.10 0.267 0.35 0.64"/>
+      <feFuncB type="table" tableValues="0.065 0.23 0.533 0.65 0.82"/>
+    </feComponentTransfer>
+  </filter>
+</svg>

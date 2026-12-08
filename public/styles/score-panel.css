@@ -1,0 +1,8 @@
+.score-panel { background: linear-gradient(105deg,#121c40,#0c0c18 80%); color:white; }
+.score-values { display:flex; flex-wrap:wrap; gap:clamp(2rem,7vw,7rem); margin:2rem 0; }
+.score-values dt { color:#d9e0ef; font-size:1rem; }
+.score-values dd { margin:0.35rem 0 0; font-size:clamp(2rem,5vw,4rem); font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+.score-values small { font-size:1rem; }
+.score-refresh { font:inherit; color:#87d4ff; background:transparent; border:1px solid currentColor; border-radius:.3rem; padding:.65rem 1rem; cursor:pointer; }
+.score-refresh:focus-visible { outline:2px solid white; outline-offset:4px; }
+.score-refresh:disabled { opacity:.65; }

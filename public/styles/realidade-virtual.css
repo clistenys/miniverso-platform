@@ -1,0 +1,7 @@
+/* botões fixos no site todo: sem efeito magnético, sem subida e sem zoom no hover (a cor do hover continua) */
+.btn,
+.btn:hover,
+.nav-btn,
+.nav-btn:hover {
+  transform: none !important;
+}

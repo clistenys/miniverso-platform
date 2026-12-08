@@ -1,0 +1,119 @@
+/* Coleção Miniverso Creative AI · modo Base */
+:root {
+  --paleta-preto: #0c0407;
+  --paleta-violeta: #1e1645;
+  --paleta-azul: #1e4488;
+  --paleta-ciano: #00b7e3;
+  --paleta-branco: #ffffff;
+  --fundo-profundo: var(--paleta-preto);
+  --fundo-violeta: var(--paleta-violeta);
+  --fundo-azul: var(--paleta-azul);
+  --fundo-claro: var(--paleta-branco);
+  --texto-sobre-escuro: var(--paleta-branco);
+  --texto-sobre-claro: var(--paleta-preto);
+  --destaque-ciano: var(--paleta-ciano);
+  --destaque-azul: var(--paleta-azul);
+  --grafismos-claro: var(--paleta-branco);
+  --grafismos-ciano: var(--paleta-ciano);
+  --formato-slide-largura: 1080px;
+  --formato-slide-altura: 1350px;
+  --espacamento-8: 8px;
+  --espacamento-16: 16px;
+  --espacamento-24: 24px;
+  --espacamento-32: 32px;
+  --espacamento-48: 48px;
+  --espacamento-64: 64px;
+  --espacamento-80: 80px;
+  --espacamento-96: 96px;
+  --margem-padrao: var(--espacamento-64);
+  --margem-ampla: var(--espacamento-96);
+}
+@font-face {
+  font-family: 'Thunder';
+  src: url('./Thunder-MediumLC.otf') format('opentype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Thunder';
+  src: url('./Thunder-BoldLC.otf') format('opentype');
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Random Grotesk';
+  src: url('./RG-StandardMedium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Random Grotesk';
+  src: url('./RG-StandardBold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: var(--fundo-profundo);
+  --bg-1: var(--fundo-violeta);
+  --bg-2: color-mix(in srgb, var(--fundo-violeta) 80%, var(--fundo-azul));
+  --bg-3: var(--fundo-azul);
+  --green: var(--destaque-ciano);
+  --acao-hover: color-mix(in srgb, var(--destaque-ciano) 72%, var(--paleta-branco));
+  --ink: var(--texto-sobre-escuro);
+  --ink-dim: color-mix(in srgb, var(--paleta-branco) 80%, var(--paleta-violeta));
+  --ink-mute: color-mix(in srgb, var(--paleta-branco) 65%, var(--paleta-violeta));
+}
+body, button, input, textarea, select {font-family:'Random Grotesk',sans-serif}
+body h1, body h2, body h3, .hero .hero-h1, .pcard-title, .pnav-title, .stat-v {
+  font-family:'Thunder',sans-serif !important;
+  font-weight:700;
+  letter-spacing:0;
+}
+/* Thunder tem glifos estreitos. A ênfase em itálico também precisa de espaço nas bordas. */
+body :is(h1,h2,h3,.pcard-title,.pnav-title) {
+  letter-spacing:.012em !important;
+  word-spacing:.095em;
+  line-height:1.06 !important;
+  text-wrap:balance;
+}
+body :is(h1,h2,h3) em {padding-inline:.025em .07em}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible {
+  outline:3px solid var(--destaque-ciano);
+  outline-offset:4px;
+}
+.nav {background:color-mix(in srgb,var(--fundo-profundo) 90%,transparent)}
+.hero:has(.hero-visual), .lp-hero {background:linear-gradient(120deg,var(--fundo-profundo) 12%,var(--fundo-violeta) 63%,var(--fundo-azul))}
+.hero:has(.hero-visual img[src*="quest-2-"]) {
+  background:radial-gradient(ellipse at 35% 10%,#182440 0%,transparent 68%),#090c1c;
+}
+.hero .hero-visual:has(img[src*="quest-2-"]) {
+  mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.12) 10%,rgba(0,0,0,.65) 28%,black 52%);
+}
+.hero .hero-visual img[src*="quest-2-"] {
+  mask-image:none;
+  object-position:50% 32%;
+  filter:url("./azul-escuro.svg#retrato");
+}
+@media(max-width:960px){
+  .hero:has(.hero-visual img[src*="quest-2-"]) {
+    background:radial-gradient(ellipse 115% 66% at 90% 4%,#202641 0%,rgba(23,31,56,.72) 42%,transparent 100%),#090c1c;
+  }
+  .hero .hero-visual:has(img[src*="quest-2-"]) {
+    mask-image:linear-gradient(180deg,transparent,rgba(0,0,0,.06) 5%,rgba(0,0,0,.36) 15%,rgba(0,0,0,.84) 29%,black 42%);
+  }
+  .hero .hero-visual img[src*="quest-2-"] {
+    object-position:50% 26%;
+  }
+}
+.nav .logo, footer .fm {padding:0;opacity:1;filter:none}
+img.mini-signature {width:clamp(136px,13vw,192px);height:auto;display:block;max-width:100%;box-sizing:content-box;padding:5% 7%;object-fit:contain;opacity:1;filter:none}
+.nav .logo img.mini-signature {padding:8px 12px}
+footer img.mini-signature {width:148px}
+footer .contatos-rodape {display:grid;gap:8px}
+footer .email-comercial {text-transform:none;overflow-wrap:anywhere;color:inherit}
+#pl-logo {object-fit:contain}
+@media(max-width:480px){
+  .nav .logo img.mini-signature {width:132px;padding:6px 8px}
+  .hero .hero-h1 {font-size:clamp(54px,15vw,72px)}
+}

@@ -1,0 +1,70 @@
+.policy {
+  max-width: 760px;
+  padding: 64px 0 120px;
+}
+.policy h2 {
+  font-family: "Random Grotesk", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  margin: 48px 0 14px;
+  color: var(--ink);
+}
+.policy p,
+.policy li {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+.policy p {
+  margin: 0 0 14px;
+}
+.policy ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+.policy li {
+  margin-bottom: 6px;
+}
+.policy strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.policy a {
+  color: var(--green);
+}
+.policy .upd {
+  font-family: "Random Grotesk", monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 32px;
+}
+.policy .todo {
+  background: rgba(255, 70, 46, 0.15);
+  color: #ff8a78;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.policy table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 18px;
+  font-size: 14px;
+}
+.policy th,
+.policy td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 8px;
+  text-align: left;
+  vertical-align: top;
+  color: var(--ink-dim);
+}
+.policy th {
+  color: var(--ink);
+  font-weight: 600;
+}
+.policy code {
+  font-size: 13px;
+}

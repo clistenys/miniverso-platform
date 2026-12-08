@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.miniverso/
+.env*
+*.sqlite*
+/telemetria/
+/MINIVERSO-API*.zip
+/REA-melted-studio.md

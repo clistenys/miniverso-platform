@@ -1,0 +1,18 @@
+{
+  "name": "miniverso-platform",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4173",
+    "start": "next start -H 127.0.0.1 -p 4173",
+    "build": "next build",
+    "telemetry:seed": "node scripts/seed-telemetry.mjs",
+    "telemetry:test": "node --test scripts/test-telemetry.mjs",
+    "admin:init": "node scripts/create-admin.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

@@ -1,0 +1,10 @@
+.svc-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 64px;
+}
+@media (max-width: 960px) {
+  .svc-cta {
+    margin-top: 40px;
+  }
+}
