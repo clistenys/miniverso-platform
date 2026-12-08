@@ -1,12 +1,18 @@
 import {createHash, timingSafeEqual} from 'node:crypto';
 import {receiveDemo, demoSummary} from '../../../../server/telemetry.mjs';
 
+import {signedIn} from '../../../../server/auth.mjs';
+import {telemetrySpec} from '../../../../base44/functions/syntheticTelemetry/openapi.js';
+
 export const config = {api:{bodyParser:false}};
 const digest = value => createHash('sha256').update(value).digest();
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  if (req.method === 'GET') return res.json(demoSummary());
+  if (req.method === 'GET') {
+    if (!signedIn(req)) return res.status(401).json({estado:'NAO_AUTORIZADO'});
+    return res.json(req.query?.view === 'openapi' ? telemetrySpec('/api/telemetria/reciclaverso/v1', false) : demoSummary());
+  }
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'GET, POST');
     return res.status(405).end();

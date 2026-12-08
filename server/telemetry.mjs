@@ -57,5 +57,6 @@ export function receiveDemo(raw) {
 
 export function demoSummary() {
   const values = store().prepare('SELECT COUNT(*) AS partidas, MAX(points) AS maior_pontuacao FROM demo_runs WHERE disputed=0 AND rule=?').get(scoreRule);
-  return {...values, origem:'SINTETICA', regra:scoreRule};
+  const sessoes = store().prepare('SELECT id AS partida_id, points AS pontos FROM demo_runs WHERE disputed=0 AND rule=? ORDER BY id').all(scoreRule);
+  return {...values, sessoes, origem:'SINTETICA', regra:scoreRule};
 }

@@ -1,4 +1,4 @@
-import {createClient} from '@base44/sdk';
+import {createClient,getAccessToken} from '@base44/sdk';
 
 export const appId = '6b178264ef00889de7902ceb';
 const endpoint = import.meta.env.DEV ? 'https://base44.app' : window.location.origin;
@@ -7,7 +7,7 @@ export const client = createClient({appId,serverUrl:endpoint,appBaseUrl:import.m
 
 function projectView(record) {
   const {id,slug,title,category,summary,heading,description,alt,image} = record;
-  return {id,slug,title,category,summary,heading,description,alt,image,url:'/projeto-'+slug};
+  return {id,slug,title,category,summary,heading,description,alt,image,url:slug==='reciclaverso'?'/reciclaverso':'/projeto-'+slug};
 }
 
 export async function listProjects() {
@@ -30,6 +30,8 @@ export async function adminSession() {
       window.location.replace('/admin');
     },
     logout:()=>client.auth.logout(window.location.origin+'/admin'),
+    telemetryUrl:summaryUrl,
+    telemetryHeaders:()=>({Authorization:"Bearer "+(getAccessToken() || "")}),
     saveProject
   }};
 }

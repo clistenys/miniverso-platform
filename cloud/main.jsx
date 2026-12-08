@@ -11,7 +11,7 @@ import Sudoku from '../pages/kyusudoku';
 import SudokuPrivacy from '../pages/kyusudoku/privacy';
 import Project from '../views/portfolio/[slug]';
 import Admin from '../views/admin';
-import {adminSession, listProjects, summaryUrl} from './platform';
+import {adminSession, listProjects} from './platform';
 
 const pages = {'/':Home,'/projetos':Projects,'/realidade-virtual':VR,'/realidade-aumentada':AR,'/telas-interativas':Screens,
   '/locacao-oculos-vr':Rental,'/politica-de-privacidade':Privacy,'/kyusudoku':Sudoku,'/kyusudoku/privacy':SudokuPrivacy,'/admin':Admin,'/login':Admin};
@@ -36,19 +36,13 @@ async function start() {
   const path=location.pathname.replace(/\.html$/,'').replace(/\/index$/,'').replace(/\/$/,'') || '/';
   let Page = pages[path];
   const props={};
-  if (/^\/projeto-(alvocertomidea|e-not|treinamento-forense)$/.test(path)) {
-    location.replace('/projeto-reciclaverso'+location.search+location.hash); return;
+  if (/^\/projeto-(alvocertomidea|e-not|treinamento-forense|reciclaverso)$/.test(path)) {
+    location.replace('/reciclaverso'+location.search+location.hash); return;
   }
-  const match=path.match(/^\/(?:projeto-|portfolio\/)([a-z0-9-]+)$/);
+  const match=path==="/reciclaverso" ? [path,"reciclaverso"] : path.match(/^\/(?:projeto-|portfolio\/)([a-z0-9-]+)$/);
   if (match) {
     props.project=(await listProjects()).find(p=>p.slug===match[1]);
-    if (props.project) {
-      Page=Project;
-      if(props.project.slug==='reciclaverso') {
-        props.summaryUrl=summaryUrl;
-        props.summary=await fetch(summaryUrl,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
-      }
-    }
+    if (props.project) Page=Project;
   }
   if (!Page) {root.render(<main style={{color:'white'}}><h1>Página não encontrada</h1><a href="/">Voltar ao início</a></main>);return;}
   if(catalogPages.includes(Page)) props.projects=await listProjects();

@@ -1,32 +1,49 @@
-import {useState} from 'react';
+import {useEffect,useState} from 'react';
 
-export default function ScoreDashboard({initial,url='/api/telemetria/reciclaverso/v1'}) {
-  const [summary,setSummary] = useState(initial);
-  const [state,setState] = useState(initial ? 'ready' : 'error');
-  async function refresh() {
-    setState('loading');
-    try {
-      const response = await fetch(url, {cache:'no-store'});
-      if (!response.ok) throw Error();
-      setSummary(await response.json());
-      setState('ready');
-    } catch { setState('error'); }
-  }
-  return <section className="sec score-panel" aria-labelledby="score-title"><div className="container sec-grid">
-    <div className="sec-label">Dados sintéticos</div>
-    <div className="sec-body">
-      <h2 id="score-title">Pontuações do Reciclaverso</h2>
-      <div aria-live="polite">
-        {summary?.partidas > 0 && <dl className="score-values">
-          <div><dt>Partidas de teste</dt><dd>{summary.partidas.toLocaleString('pt-BR')}</dd></div>
-          <div><dt>Maior pontuação</dt><dd>{summary.maior_pontuacao.toLocaleString('pt-BR')} <small>pts</small></dd></div>
-        </dl>}
-        {summary?.partidas === 0 && <p>Ainda não há pontuações de teste.</p>}
-        {state === 'error' && <p>Não foi possível atualizar as pontuações.</p>}
-      </div>
-      <button className="score-refresh" onClick={refresh} disabled={state === 'loading'}>
-        {state === 'loading' ? 'Atualizando…' : 'Atualizar pontuações'}
-      </button>
+const localUrl='/api/telemetria/reciclaverso/v1';
+function swaggerDocument(spec) {
+  const data=JSON.stringify(spec).replaceAll('<','\\u003c');
+  return `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Swagger do Reciclaverso</title><link rel="stylesheet" href="/vendor/swagger-ui/swagger-ui.css"><div id="swagger"></div><script src="/vendor/swagger-ui/swagger-ui-bundle.js"></script><script>SwaggerUIBundle({dom_id:"#swagger",spec:${data},validatorUrl:null,supportedSubmitMethods:[],defaultModelsExpandDepth:-1})</script></html>`;
+}
+
+export default function ScoreDashboard({cloud}) {
+  const [tab,setTab]=useState('resultados');
+  const [revision,setRevision]=useState(0);
+  const [data,setData]=useState(null);
+  const [error,setError]=useState(false);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setData(null);
+    setError(false);
+    async function load() {
+      try {
+        const url=(cloud?.telemetryUrl || localUrl)+(tab==='swagger'?'?view=openapi':'');
+        const response=await fetch(url,{headers:cloud?.telemetryHeaders(),cache:'no-store',signal:controller.signal});
+        if (!response.ok) throw Error();
+        const result=await response.json();
+        if (!controller.signal.aborted) setData({tab,result});
+      } catch { if (!controller.signal.aborted) setError(true); }
+    }
+    load();
+    return ()=>controller.abort();
+  },[tab,revision,cloud]);
+  const result=data?.tab===tab?data.result:null;
+  return <main className="admin-main telemetry"><h1>Telemetria do Reciclaverso</h1>
+    <p>Dados sintéticos · Acesso administrativo</p>
+    <div className="admin-actions">
+      <button aria-pressed={tab==='resultados'} onClick={()=>setTab('resultados')}>Resultados</button>
+      <button aria-pressed={tab==='swagger'} onClick={()=>setTab('swagger')}>Swagger da API</button>
+      <button onClick={()=>setRevision(n=>n+1)}>Atualizar</button>
     </div>
-  </div></section>;
+    {error?<p role="alert">Não foi possível consultar a API. Confira sua sessão e tente novamente.</p>:
+      !result?<p role="status">Carregando…</p>:tab==='swagger'?
+      <iframe title="Swagger do Reciclaverso" sandbox="allow-scripts" srcDoc={swaggerDocument(result)}/>:
+      <section aria-label="Pontuações do Reciclaverso"><dl>
+        <div><dt>Partidas elegíveis</dt><dd>{result.partidas}</dd></div>
+        <div><dt>Maior pontuação</dt><dd>{result.maior_pontuacao===null?'Sem recorde':result.maior_pontuacao+' pts'}</dd></div>
+      </dl><h2>Sessões elegíveis</h2>
+      {result.sessoes.length?<table><thead><tr><th>Sessão</th><th>Pontos</th></tr></thead>
+        <tbody>{result.sessoes.map(s=><tr key={s.partida_id}><td>{s.partida_id}</td><td>{s.pontos}</td></tr>)}</tbody></table>:
+        <p>Nenhuma sessão sintética elegível.</p>}</section>}
+  </main>;
 }

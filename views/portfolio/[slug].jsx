@@ -1,7 +1,6 @@
-import ScoreDashboard from "../../components/ScoreDashboard";
 import { SiteHeader, SiteFooter } from "../../components/SiteChrome";
 import ProjectDetail from "../../components/ProjectDetail";
-export default function Page({project,summary,summaryUrl}) {
+export default function Page({project}) {
   return (
     <>
       <div className="cur" id="cur" />
@@ -17,9 +16,7 @@ export default function Page({project,summary,summaryUrl}) {
         href="https://wa.me/5598988118091"
         back={["Projetos", "/projetos"]}
       />
-      <ProjectDetail project={project}>
-        {project.slug === 'reciclaverso' && <ScoreDashboard initial={summary} url={summaryUrl} />}
-      </ProjectDetail>
+      <ProjectDetail project={project} />
       <SiteFooter />
     </>
   );

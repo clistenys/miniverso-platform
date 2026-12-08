@@ -1,6 +1,6 @@
 import {database} from './database.mjs';
 
-const fields = "id,slug,title,category,summary,heading,description,alt,COALESCE(image_path,'/api/capas/' || id) AS image, '/projeto-' || slug AS url";
+const fields = "id,slug,title,category,summary,heading,description,alt,COALESCE(image_path,'/api/capas/' || id) AS image, CASE WHEN slug='reciclaverso' THEN '/reciclaverso' ELSE '/projeto-' || slug END AS url";
 export function listProjects() {
   return database().prepare('SELECT '+fields+' FROM projects ORDER BY id').all();
 }

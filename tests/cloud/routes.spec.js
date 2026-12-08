@@ -12,14 +12,24 @@ for (const [path,title] of Object.entries(pages)) test(path,async({page})=>{
   await page.goto(path);await expect(page).toHaveTitle(new RegExp(title));
   await expect(page.locator('#root')).not.toBeEmpty();
 });
-test('dashboard, atualização e rotas legadas',async({page})=>{
+test('case público não consulta telemetria',async({page})=>{
+  const requests=[];
+  page.on('request',r=>{if(r.url().includes('syntheticTelemetry')) requests.push(r.url())});
   await page.goto('/projeto-e-not');
-  await expect(page).toHaveURL(/projeto-reciclaverso$/);
-  const panel=page.getByRole('region',{name:'Pontuações do Reciclaverso'});
-  await expect(panel).toContainText('Dados sintéticos');
-  await expect(panel).toContainText('300');
-  await panel.getByRole('button').click();
-  await expect(panel).toContainText('300');
+  await expect(page).toHaveURL(/\/reciclaverso$/);
+  await expect(page.getByRole('heading',{name:'Reciclaverso',exact:true})).toBeVisible();
+  await expect(page.getByText('Pontuações do Reciclaverso')).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+});
+test('admin consulta sessões e abre o Swagger',async({page})=>{
+  await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({json:{id:'demo',role:'admin'}}));
+  await page.route('**/functions/syntheticTelemetry',route=>route.fulfill({json:{partidas:1,maior_pontuacao:300,sessoes:[{partida_id:'sessao-demo',pontos:300}]}}));
+  await page.route('**/functions/syntheticTelemetry?view=openapi',route=>route.fulfill({json:{openapi:'3.1.0',info:{title:'Contrato sintético',version:'1'},paths:{}}}));
+  await page.goto('/admin');
+  await page.getByRole('button',{name:'Telemetria',exact:true}).click();
+  await expect(page.getByText('sessao-demo')).toBeVisible();
+  await page.getByRole('button',{name:'Swagger da API'}).click();
+  await expect(page.frameLocator('iframe').getByText('Contrato sintético',{exact:false}).first()).toBeVisible();
 });
 test('admin exige login',async({page})=>{
   await page.goto('/admin');

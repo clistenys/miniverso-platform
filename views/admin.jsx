@@ -1,4 +1,5 @@
 import {useState} from 'react';
+import ScoreDashboard from '../components/ScoreDashboard';
 import {BrandLogo} from '../components/Brand';
 
 async function request(url,method,body={}) {
@@ -88,6 +89,7 @@ function Editor({project,onSaved,onCancel,saveProject}) {
 }
 export default function Admin({authenticated,initialProjects,cloud}) {
   const [projects,setProjects]=useState(initialProjects),[editor,setEditor]=useState(null),[notice,setNotice]=useState('');
+  const [section,setSection]=useState('portfolio');
   function saved(project) {
     setProjects(items=>items.some(p=>p.id===project.id)?items.map(p=>p.id===project.id?project:p):[...items,project]);
     setEditor(null);setNotice('Projeto salvo no portfólio.');
@@ -98,8 +100,11 @@ export default function Admin({authenticated,initialProjects,cloud}) {
     catch(e){setNotice(e.message)}
   }
   return <div className="admin-shell"><meta name="robots" content="noindex,nofollow"/>
-    <header className="admin-header"><a href="/"><BrandLogo/></a><nav><a href="/projetos">Ver portfólio</a>{authenticated&&<button onClick={signOut}>Sair</button>}</nav></header>
-    {authenticated?<main className="admin-main"><div className="admin-title"><h1>Projetos do portfólio</h1>
+    <header className="admin-header"><a href="/"><BrandLogo/></a><nav><a href="/projetos">Ver portfólio</a>{authenticated&&<>
+      <button aria-pressed={section==='portfolio'} onClick={()=>setSection('portfolio')}>Projetos</button>
+      <button aria-pressed={section==='telemetria'} onClick={()=>setSection('telemetria')}>Telemetria</button>
+      <button onClick={signOut}>Sair</button></>}</nav></header>
+    {authenticated && section==="telemetria"?<ScoreDashboard cloud={cloud}/>:authenticated?<main className="admin-main"><div className="admin-title"><h1>Projetos do portfólio</h1>
       {!editor&&<button className="primary" onClick={()=>{setNotice('');setEditor({})}}>Novo projeto</button>}</div>
       {notice&&<p role="status">{notice}</p>}
       {editor?<Editor key={editor.id||'new'} project={editor.id?editor:null} saveProject={cloud?.saveProject} onSaved={saved} onCancel={()=>setEditor(null)}/>:
