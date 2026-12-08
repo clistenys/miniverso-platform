@@ -1,0 +1,1 @@
+{"name":"Miniverso","site":{"outputDirectory":"dist","buildCommand":"npm run build:base44","installCommand":"npm ci"}}

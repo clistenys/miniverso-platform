@@ -1,0 +1,30 @@
+{
+  "name": "DemoReceipt",
+  "type": "object",
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string"
+    },
+    "original": {
+      "type": "string"
+    },
+    "points": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "run_id",
+    "digest",
+    "original",
+    "points"
+  ],
+  "rls": {
+    "read": false,
+    "create": false,
+    "update": false,
+    "delete": false
+  }
+}

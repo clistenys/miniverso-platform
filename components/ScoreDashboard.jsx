@@ -1,12 +1,12 @@
 import {useState} from 'react';
 
-export default function ScoreDashboard({initial}) {
+export default function ScoreDashboard({initial,url='/api/telemetria/reciclaverso/v1'}) {
   const [summary,setSummary] = useState(initial);
   const [state,setState] = useState(initial ? 'ready' : 'error');
   async function refresh() {
     setState('loading');
     try {
-      const response = await fetch('/api/telemetria/reciclaverso/v1', {cache:'no-store'});
+      const response = await fetch(url, {cache:'no-store'});
       if (!response.ok) throw Error();
       setSummary(await response.json());
       setState('ready');
