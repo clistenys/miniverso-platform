@@ -34,6 +34,27 @@ function Login() {
     <button className="primary" disabled={busy}>{busy?'Entrando…':'Entrar'}</button>
   </form></main>;
 }
+function CloudLogin({cloud}) {
+  const [error,setError]=useState(''),[busy,setBusy]=useState(false);
+  async function submit(event) {
+    event.preventDefault();
+    const {email,password}=Object.fromEntries(new FormData(event.currentTarget));
+    setBusy(true);setError('');
+    try { await cloud.loginWithPassword(email,password); }
+    catch { setError('Não foi possível entrar. Confira o e-mail e a senha da sua conta.');setBusy(false); }
+  }
+  return <main className="admin-login"><form className="admin-panel" onSubmit={submit}>
+    <h1>Acesso administrativo</h1>
+    {cloud.denied ? <><p role="alert">Esta conta não tem acesso administrativo.</p>
+      <button type="button" onClick={cloud.logout}>Trocar de conta</button></> : <>
+      <label>E-mail<input name="email" type="email" autoComplete="username" required /></label>
+      <label>Senha<input name="password" type="password" autoComplete="current-password" required /></label>
+      {error && <p role="alert">{error}</p>}
+      <button className="primary" disabled={busy}>{busy?'Entrando…':'Entrar'}</button>
+      <button type="button" onClick={cloud.login}>Entrar com Google</button>
+    </>}
+  </form></main>;
+}
 function Editor({project,onSaved,onCancel,saveProject}) {
   const [busy,setBusy]=useState(false),[error,setError]=useState('');
   async function submit(event){
@@ -85,10 +106,7 @@ export default function Admin({authenticated,initialProjects,cloud}) {
       <ul className="admin-list">{projects.map(p=><li key={p.id}><img src={p.image} alt=""/>
         <div><a href={p.url}>{p.title}</a><span>{p.category}</span></div>
         <button onClick={()=>{setNotice('');setEditor(p)}} aria-label={'Editar '+p.title}>Editar</button></li>)}</ul>}
-    </main>:cloud?<main className="admin-login"><div className="admin-panel"><h1>Acesso administrativo</h1>
-      {cloud.denied && <p role="alert">Esta conta não tem acesso administrativo.</p>}
-      <button className="primary" onClick={cloud.denied?cloud.logout:cloud.login}>{cloud.denied?'Trocar de conta':'Entrar com Base44'}</button>
-    </div></main>:<Login/>}
+    </main>:cloud?<CloudLogin cloud={cloud}/>:<Login/>}
   </div>;
 }
 Admin.presentation={title:'Administração · Miniverso',description:'Administração do portfólio Miniverso.',styles:['/assets/miniverso/marca.css','/styles/admin.css'],scripts:[]};

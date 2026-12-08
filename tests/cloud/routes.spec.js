@@ -22,7 +22,11 @@ test('dashboard, atualização e rotas legadas',async({page})=>{
   await expect(panel).toContainText('300');
 });
 test('admin exige login',async({page})=>{
-  await page.goto('/admin');await expect(page.getByRole('button',{name:'Entrar com Base44'})).toBeVisible();
+  await page.goto('/admin');
+  await expect(page.getByRole('button',{name:'Entrar',exact:true})).toBeVisible();
+  await page.route('**/api/apps/auth/login?**',route=>route.fulfill({body:'Login Google'}));
+  await page.getByRole('button',{name:'Entrar com Google'}).click();
+  await expect(page).toHaveURL(/\/api\/apps\/auth\/login\?app_id=/);
 });
 test('admin autenticado edita o projeto',async({page})=>{
   await page.route('**/api/apps/**/entities/User/me**',route=>route.fulfill({json:{id:'admin-demo',role:'admin'}}));

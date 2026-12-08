@@ -24,7 +24,11 @@ export async function adminSession() {
   try { user = await client.auth.me(); } catch (error) { if (error.status !== 401 && error.status !== 403) throw error; }
   return {authenticated:user?.role === 'admin',cloud:{
     denied:Boolean(user && user.role !== 'admin'),
-    login:()=>client.auth.redirectToLogin(window.location.href),
+    login:()=>client.auth.loginWithProvider('google',window.location.origin+'/admin'),
+    async loginWithPassword(email,password) {
+      await client.auth.loginViaEmailPassword(email,password);
+      window.location.replace('/admin');
+    },
     logout:()=>client.auth.logout(window.location.origin+'/admin'),
     saveProject
   }};

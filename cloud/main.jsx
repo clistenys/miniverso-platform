@@ -14,7 +14,7 @@ import Admin from '../views/admin';
 import {adminSession, listProjects, summaryUrl} from './platform';
 
 const pages = {'/':Home,'/projetos':Projects,'/realidade-virtual':VR,'/realidade-aumentada':AR,'/telas-interativas':Screens,
-  '/locacao-oculos-vr':Rental,'/politica-de-privacidade':Privacy,'/kyusudoku':Sudoku,'/kyusudoku/privacy':SudokuPrivacy,'/admin':Admin};
+  '/locacao-oculos-vr':Rental,'/politica-de-privacidade':Privacy,'/kyusudoku':Sudoku,'/kyusudoku/privacy':SudokuPrivacy,'/admin':Admin,'/login':Admin};
 const catalogPages = [Home,Projects,VR,AR,Screens,Rental];
 const root = createRoot(document.getElementById('root'));
 

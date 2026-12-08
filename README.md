@@ -4,7 +4,7 @@ Site e portfólio de realidade virtual para empresas, com painel administrativo 
 
 ## Produção e desenvolvimento
 
-O [site publicado](https://miniverso-e7902ceb.base44.app/) usa Vite, entidades do Base44 e uma função de telemetria. Em [/admin](https://miniverso-e7902ceb.base44.app/admin), use **Entrar com Base44** e uma conta com papel de administrador no aplicativo. Os visitantes podem consultar o catálogo. As permissões de escrita são verificadas pelo Base44. As pontuações ficam na [página do Reciclaverso](https://miniverso-e7902ceb.base44.app/projeto-reciclaverso).
+O [site publicado](https://miniverso-e7902ceb.base44.app/) usa Vite, entidades do Base44 e uma função de telemetria. Em [/admin](https://miniverso-e7902ceb.base44.app/admin), use o e-mail e a senha do aplicativo ou **Entrar com Google**, com uma conta que tenha papel de administrador. Os visitantes podem consultar o catálogo. As permissões de escrita são verificadas pelo Base44. As pontuações ficam na [página do Reciclaverso](https://miniverso-e7902ceb.base44.app/projeto-reciclaverso).
 
 Continue editando o repositório local. Com Node 24, execute `npm ci`. Para trabalhar offline, siga a seção abaixo. Para testar a interface com o backend hospedado, use `npm run dev:base44`. A compilação destinada à produção é `npm run build:base44`. A versão hospedada consome o catálogo do Base44, inclusive as capas cadastradas pelo admin.
 
@@ -28,3 +28,4 @@ A página mostra o total de partidas sintéticas elegíveis e a maior pontuaçã
 Usar a serialização JSON do simulador. A resposta inclui UUID e SHA-256 dos bytes recebidos. Criação retorna 201, reenvio byte a byte idêntico retorna 200. Outra carga válida com o mesmo UUID retorna 409, preserva as duas versões e suspende a partida no agregado. Formato/domínio incompatível retorna 400 ou 422. A escrita fica desabilitada se o token não estiver configurado. O banco e a fila residem em .miniverso/ ou MINIVERSO_DATA_DIR. Para testar a API isoladamente, execute `npm run telemetry:test`. Para compilar o site, `npm run build`.
 
 O simulador é para testes de integração local. O perfil é fechado e versionado; a instrumentação Unity, o aceite de participantes reais e a exportação científica dependem de validação separada.
+
