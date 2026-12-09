@@ -1,5 +1,42 @@
 # Plataforma Miniverso
 
+## Testar a API do Reciclaverso no Postman
+
+**[Importar a Collection pronta (JSON bruto)](https://raw.githubusercontent.com/clistenys/miniverso-platform/main/docs/reciclaverso-mvp/Reciclaverso.postman_collection.json)** · [Ver o template no repositório](docs/reciclaverso-mvp/Reciclaverso.postman_collection.json)
+
+1. No Postman, clique em **Import**, cole o endereço do link **JSON bruto** acima e confirme a importação. Também é possível baixar o arquivo e selecioná-lo em **Import → Files**.
+2. Abra a Collection **Miniverso · Reciclaverso MVP**. As duas requisições já contêm URL, cabeçalho e corpo. Use **No environment** para aproveitar as variáveis da própria Collection.
+3. Para experimentar no computador, execute `npm ci` e `npm run dev` na raiz do repositório com Node 24. Abra **Receber prefixo de teste** e clique em **Send**. O exemplo local é um registro diagnóstico.
+4. Para gravar no serviço publicado, abra **Online — Registrar exemplo técnico de 6 segundos** e clique em **Send**. Essa ação persiste uma partida identificada como ensaio sintético e pode alterar os indicadores técnicos do painel. Clique em **Send** novamente com o mesmo corpo para conferir a idempotência. A aba **Test Results** verifica o recibo do exemplo incluído.
+
+| Destino | Método | URL |
+|---|---|---|
+| Local | POST | `http://127.0.0.1:4173/api/v1/reciclaverso/sessoes` |
+| Miniverso online | POST | `https://miniverso-e7902ceb.base44.app/api/apps/6b178264ef00889de7902ceb/functions/reciclaversoAnalytics` |
+
+**Para enviar um arquivo do Unity**, abra uma cópia da requisição correspondente, selecione **Authorization → No Auth**, configure **Headers → Content-Type** como `application/json` e escolha o arquivo `.sealed` em **Body → binary**. Use a URL sem parâmetros e envie o selo inteiro, até **256 KiB**. O SHA-256 identifica os bytes exatos, inclusive espaços e quebras de linha. Se usar o teste automatizado da requisição online com outro arquivo, ajuste o UUID e o digest esperados em **Scripts → Post-response**.
+
+**Como interpretar a resposta.** Para o exemplo online incluído, o primeiro recebimento retorna HTTP `201` com este JSON:
+
+```json
+{
+  "partida_id": "a41897de-7740-42f2-b011-be28bd42774b",
+  "sha256": "b51f3863b25d836fcdf97e5029a88643dd3867d48669424a083f42d2b5fb4efd",
+  "estado": "Persistida",
+  "conflito": false
+}
+```
+
+| HTTP | O que fazer |
+|---|---|
+| `201` / `200` | Confira UUID e SHA-256. O estado é `Persistida` no primeiro envio e `Confirmada` na repetição. Como o exemplo tem UUID fixo, sua primeira tentativa pode retornar `200` se outra pessoa já o enviou. |
+| `409` | O UUID já existe com conteúdo diferente. Preserve o arquivo e confira o digest. |
+| `400` / `422` | Confira o JSON e o campo `erro` da resposta. Um selo precisa respeitar a estrutura, a configuração e a sequência de eventos do jogo. |
+| `413` / `415` | Confira o tamanho e o tipo de conteúdo. Envie os bytes originais com `application/json`. |
+| Timeout / `5xx` | Reenvie os mesmos bytes e confira o recibo. |
+
+**Para consultar o resultado**, entre no [painel online](https://miniverso-e7902ceb.base44.app/admin) e abra **Telemetria → Partidas**. Em uma consulta administrativa autorizada pelo Postman, use o mesmo endereço online com método `GET`, parâmetro `view=analytics` e a sessão Bearer de administrador da aplicação. Para os detalhes de um selo, use `view=detalhe` e `digest` igual ao SHA-256 do recibo. Mantenha credenciais apenas no Postman Vault ou em valores locais. O POST de envio do Unity dispensa login.
+
 ## Reciclaverso Analytics
 
 Em **Admin → Telemetria**, a versão desta revisão oferece visão geral, desempenho, matriz de confusão, histórico e exportações CSV, XLSX e NDJSON. O Next.js analisa os selos locais. A versão preparada para Base44 recebe selos originais por importação administrativa autenticada e usa o mesmo interpretador. [Operação, evidências e publicação](docs/reciclaverso-analytics/README.md)
